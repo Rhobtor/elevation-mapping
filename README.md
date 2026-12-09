@@ -3,4 +3,5 @@ Code for mapping with elevation mapping in ros2 , also added few layers to measu
 A explanation in comming
 
 No use GPU only CPU
-New feature , include mobiles obstacles
+
+Future feature , include mobiles obstacles
