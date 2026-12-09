@@ -1,0 +1,52 @@
+elevation_mapping:
+  ros__parameters:
+    postprocessor_num_threads: 1
+    min_update_rate: 5.0
+    time_tolerance: 0.5
+    obstacle_layers.enable: true
+    obstacle_layers.compute_every_n: 2
+    obstacle_layers.alpha: 0.90
+    obstacle_layers.stale_reset_dt_s: 5.0
+    obstacle_layers.spike_persist_warmup: 0.45
+    layers_enable.slope: true
+    layers_enable.rough: true
+    layers_enable.step: true
+    layers_enable.obstacles_binary: false
+    layers_enable.negative: false
+    layers_enable.cvar: false
+    layers_enable.grid: false
+    layers_enable.frontier: false
+    layers_enable.multi_cost: false
+    layers_enable.no_go: false
+    layers_enable.frontier_filter: false
+    features.enable_no_go_cap: false
+    features.enable_navgrid: false
+    sensor_processor/ignore_points_above: 2.0
+    robot_motion_map_update/covariance_scale_translation_x: 0.0
+    robot_motion_map_update/covariance_scale_translation_y: 0.0
+    robot_motion_map_update/covariance_scale_translation_z: 0.0
+    robot_motion_map_update/covariance_scale_rotation_x: 0.0
+    robot_motion_map_update/covariance_scale_rotation_y: 0.0
+    robot_motion_map_update/covariance_scale_rotation_z: 0.0
+
+    length_in_x: 21.0
+    length_in_y: 21.0
+    position_x: 0.0
+    position_y: 0.0
+    resolution: 0.15
+    min_variance: 0.0004
+    max_variance: 0.01
+    mahalanobis_distance_threshold: 2.5
+    multi_height_noise: 0.0025
+    fused_map_publishing_rate: 10.0
+    enable_skip_lower_points: false
+    # Visibility cleanup: ray-traces every scan and sets elevation=NaN for cells
+    # that are "floating above" the current free line-of-sight from the sensor.
+    # This is the primary mechanism to erase moving-object ghost trails: once the
+    # object moves away, the next scan sees free rays through the old elevated cells
+    # and clears them, propagating NaN to obstacle_layers → persist_evidence_ resets.
+    enable_visibility_cleanup: true
+    scanning_duration: 0.01
+    remove_penetrated_points_rate: 5.0
+    visibility_cleanup_rate: 2.0
+    max_cell_age: 5.0
